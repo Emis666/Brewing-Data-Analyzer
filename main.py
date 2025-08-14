@@ -36,6 +36,16 @@ def main():
     # f)Declaration of an empty dictionary named df_data
     df_data = {}
 
+    #2a declaring the dictionary
+    raw_data={}
+    #iterate over measured_quantities tuple so as to read data from read_data() using the path to .hdf5 file and path to data
+    for quantity in measured_quantities:
+        data_path=f"{brewing_id}/{tank_id}/{quantity}"  #declaring the path to data
+        raw_data[quantity]=fn.read_data(file_path,data_path) #2d) using raw_data dictionary and quantity as a key to store raw data as Numpy arrays
+
+#2e) Check if all the arrays have same dimensions
+    if not fn.check_equal_length(*raw_data.values()):
+       raise ValueError("Measured arrays have different lengths.") #if not raise ValueError
 
 
 
